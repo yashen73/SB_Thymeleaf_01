@@ -60,7 +60,7 @@ public class AdminController {
 
         String username = authentication.getName();
         model.addAttribute("username", username);
-        return "/admin_portal/Customers";
+        return "admin_portal/Customers";
     }
 
     @GetMapping("/Items")
@@ -74,7 +74,7 @@ public class AdminController {
 
         String username = authentication.getName();
         model.addAttribute("username", username);
-        return "/admin_portal/Items";
+        return "admin_portal/Items";
     }
 
     @GetMapping("/Orders")
@@ -102,7 +102,7 @@ public class AdminController {
 
         String username = authentication.getName();
         model.addAttribute("username", username);
-        return  "/admin_portal/CompanyDetails";
+        return  "admin_portal/CompanyDetails";
     }
 
     @GetMapping("/Admins")

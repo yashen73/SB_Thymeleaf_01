@@ -5,6 +5,45 @@
     row-gap: 20px;
 }
 
+.first-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.first-row .edit-mode-container{
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 20px;
+    background-color: #faf6f1f3;
+    border: 1px solid #30c9f8f3;
+    color: rgb(48, 48, 48);
+    padding: 5px 10px;
+    margin-right: 10px;
+    width: fit-content;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.first-row .edit-mode-container.active{
+    background-color: #ff02028d;
+    border:none;
+}
+
+.first-row .edit-mode-container:hover{
+    transition: border-color 0.3s ease;
+    border-color: rgb(210, 208, 208);
+}
+
+
+.first-row .edit-mode-container .edit-mode {
+    color: rgb(83, 83, 83);
+    font-weight: 700;
+    cursor: pointer;
+}
+
 .card {
     color: black;
     font-family: "Nunito", sans-serif;

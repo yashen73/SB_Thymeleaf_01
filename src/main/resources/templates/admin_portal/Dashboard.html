@@ -49,6 +49,14 @@
             </div>
 
             <div class="col-md-9" style="background-color: rgb(245, 248, 250);">
+                <div class="row first-row" >
+                    <div class="col-md-8">
+
+                    </div>
+                    <div class="col-md-3 edit-mode-container" id="edit-mode-container" onclick="toggleEditMode()" >
+                        <span>Edit Mode : </span><span class="edit-mode" id="edit-mode" >Disabled</span>
+                    </div>
+                </div>
                 
                 <div class="container-fluid admin-dashboard">
                     <div class="row" style="column-gap: 20px;">
@@ -89,6 +97,47 @@
                                     <div class="card-body-item total"><i class="bi bi-dot"></i>All : <span id="total-orders">67</span></div>
                                     <div class="card-body-item total"><i class="bi bi-dot"></i>Processing : <span id="active-orders">37</span></div>
                                     <div class="card-body-item total"><i class="bi bi-dot"></i>On Delivering : <span id="deactive-orders">20</span></div>
+                                </div>
+                                <div class="col-md-3 card items">
+                                    <div class="card-content">
+                                        <div class="card-header">
+                                            <h4><i class="bi bi-diagram-2"></i> Low Stocks</h4>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="card-body-item total"><i class="bi bi-dot"></i>Items lower than 50 amount : <span id="total-item">120</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3 card items">
+                                    <div class="card-content">
+                                        <div class="card-header">
+                                            <h4><i class="bi bi-diagram-2"></i>Tax</h4>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="card-body-item total"><i class="bi bi-dot"></i>Rate : 15% </span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 card items">
+                                    <div class="card-content">
+                                        <div class="card-header">
+                                            <h4><i class="bi bi-diagram-2"></i> Low Stocks</h4>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="card-body-item total"><i class="bi bi-dot"></i>Items lower than 50 amount : <span id="total-item">120</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 card items">
+                                    <div class="card-content">
+                                        <div class="card-header">
+                                            <h4><i class="bi bi-diagram-2"></i>Tax</h4>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="card-body-item total"><i class="bi bi-dot"></i>Rate : 15% </span></div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
