@@ -65,7 +65,7 @@ document.getElementById("adminLoginForm").addEventListener("submit",  async func
            }
 
             console.log("Login Successful !");
-            window.location.href = "/admin/AdminDashboard";
+            window.location.href = "/admin_portal/AdminDashboard";
 
             const data = await loginResponse.text();
            if(data.token){

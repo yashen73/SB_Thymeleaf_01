@@ -1,6 +1,7 @@
 package com.example.SB_Thymeleaf_01.Config;
 
 import com.example.SB_Thymeleaf_01.Components.JWTLoginHandler;
+import com.example.SB_Thymeleaf_01.Components.JwtFilter;
 import com.example.SB_Thymeleaf_01.Service.NewUserDetailsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -11,6 +12,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
@@ -18,6 +20,8 @@ public class SecurityConfig {
 
     @Autowired
     private JWTLoginHandler jwtLoginHandler;
+    @Autowired
+    private JwtFilter jwtFilter;
 
     private final NewUserDetailsService adminUserDetailsService;
 
@@ -52,9 +56,6 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/",
                                 "/api",
-                                "/admin/AdminLogin",
-                                "/admin/AdminDashboard",
-                                "/adminChat/chat/loadChatHeader",
                                 "/favicon.ico",
                                 "/css/**",
                                 "/js/**",
@@ -89,7 +90,6 @@ public class SecurityConfig {
                                 "/product/productdetail/{productid}"
                         )
                         .permitAll()
-
                         //Authorization
                         .requestMatchers(
                                 "/auth/custlogin",
@@ -98,6 +98,17 @@ public class SecurityConfig {
                                 "/auth/adminLoginCheckup",
                                 "/auth/Add_Role",
                                 "/cust/seeCSRF"
+                        )
+                        .permitAll()
+                        //Admin portal
+                        .requestMatchers(
+                                "/admin_portal/AdminLogin",
+                                "/admin_portal/AdminDashboard",
+                                "/admin_portal/Customers",
+                                "/admin_portal/Items",
+                                "/admin_portal/Orders",
+                                "/admin_portal/CompanyDetails",
+                                "/adminChat/chat/loadChatHeader"
                         )
                         .permitAll()
                         //Item
@@ -127,7 +138,8 @@ public class SecurityConfig {
 
                         .anyRequest()
                         .authenticated()
-                );
+                )
+                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }

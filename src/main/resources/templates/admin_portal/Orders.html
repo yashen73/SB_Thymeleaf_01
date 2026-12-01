@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8" name="_csrf" th:content="${_csrf.token}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLORA Admin - Orders</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/admin_portal/Orders.css">
+    <link rel="stylesheet" href="/css/admin_portal/SidePanel.css">
+    <script src="/js/admin_portal/Orders.js" defer></script>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row min-vh-100 side-panel-area" style="margin-left: 0%;">
+        <div class="col-md-3 side-panel-column">
+            <div class="side-panel">
+                <div class="header">
+                    <h1 class="h2">Admin Portal</h1>
+                    <div class="admin-details">
+                        <span class="name">Yashen Kavishka</span>
+                        <span class="status-active" id="status-active"> Active</span>
+                        <span class="status-disabled" id="status-disabled"> Disabled</span>
+                    </div>
+                    <hr>
+                </div>
+                <div class="body">
+                    <div class="menu">
+                        <div class="items" onclick="window.location.href='AdminDashboard'">Dashboard</div><hr class="items-line">
+                        <div class="items" onclick="window.location.href='Customers'">Customers</div><hr class="items-line">
+                        <div class="items" onclick="window.location.href='Items'">Items</div><hr class="items-line">
+                        <div class="items active" aria-current="page">Orders</div><hr class="items-line">
+                        <div class="items" onclick="window.location.href='CompanyDetails'">Company Details</div><hr class="items-line">
+                        <div class="items" onclick="window.location.href='Admins'">Admins</div><hr class="items-line">
+                    </div>
+                </div>
+                <div class="footer"><div class="clora">CLORA</div></div>
+            </div>
+        </div>
+
+        <main class="col-md-9 orders-main">
+            <section class="order-details-container">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">ORDER MANAGEMENT</p>
+                        <h2>Orders</h2>
+                    </div>
+                    <button class="button supplier-button" id="suppliers-button" type="button">
+                        <i class="bi bi-truck"></i> Suppliers
+                    </button>
+                </div>
+
+                <div class="button-area" role="group" aria-label="Filter orders by status">
+                    <button class="button filter-button active" type="button" data-filter="All">All orders</button>
+                    <button class="button filter-button" type="button" data-filter="Pending">Pending</button>
+                    <button class="button filter-button" type="button" data-filter="Issued">Issued</button>
+                    <button class="button filter-button" type="button" data-filter="Delivered">Delivered</button>
+                    <button class="button filter-button" type="button" data-filter="Cancelled">Cancelled</button>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-heading">
+                        <div>
+                            <h3>Order list</h3>
+                            <p>Select an order reference to view or edit its details.</p>
+                        </div>
+                        <div class="table-tools">
+                            <label class="order-search">
+                                <i class="bi bi-search" aria-hidden="true"></i>
+                                <span class="visually-hidden">Search orders</span>
+                                <input id="order-search" type="search" aria-label="Search orders by order reference, item SKU, or customer name" placeholder="Search reference, item SKU, or customer name..." autocomplete="off">
+                            </label>
+                            <span class="order-count" id="order-count"></span>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table orders-table">
+                            <thead>
+                            <tr>
+                                <th>Order reference</th>
+                                <th>Item SKU</th>
+                                <th>Quantity</th>
+                                <th>Unit price</th>
+                                <th>Total price</th>
+                                <th>Customer name</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                            </tr>
+                            </thead>
+                            <tbody id="orders-table-body"></tbody>
+                        </table>
+                    </div>
+                    <p class="empty-state" id="orders-empty" hidden></p>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<dialog class="manage-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+    <form id="order-form">
+        <div class="dialog-heading">
+            <div>
+                <p class="eyebrow">ORDER DETAILS</p>
+                <h2 id="order-dialog-title">Edit order</h2>
+            </div>
+            <button class="icon-button" type="button" data-close-dialog aria-label="Close">&times;</button>
+        </div>
+        <input id="order-id" type="hidden">
+        <div class="form-grid">
+            <label>Order reference
+                <input id="order-reference" name="reference" required>
+            </label>
+            <label>Item SKU
+                <input id="order-sku" name="sku" required>
+            </label>
+            <label>Ordered quantity
+                <input id="order-quantity" name="quantity" type="number" min="1" step="1" required>
+            </label>
+            <label>Unit price
+                <input id="order-unit-price" name="unitPrice" type="number" min="0" step="0.01" required>
+            </label>
+            <label>Customer name
+                <input id="order-customer" name="customer" required>
+            </label>
+            <label>Status
+                <select id="order-status" name="status">
+                    <option>Pending</option>
+                    <option>Issued</option>
+                    <option>Delivered</option>
+                    <option>Cancelled</option>
+                </select>
+            </label>
+            <label class="full-width">Description
+                <textarea id="order-description" name="description" rows="3"></textarea>
+            </label>
+        </div>
+        <p class="calculated-total">Total price <strong id="order-total-preview"></strong></p>
+        <div class="dialog-actions">
+            <button class="button secondary-button" type="button" data-close-dialog>Close</button>
+            <button class="button primary-button" type="submit">Save changes</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog class="manage-dialog supplier-dialog" id="supplier-dialog" aria-labelledby="supplier-dialog-title">
+    <div class="dialog-heading">
+        <div>
+            <p class="eyebrow">SUPPLIER DIRECTORY</p>
+            <h2 id="supplier-dialog-title">Suppliers</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Close">&times;</button>
+    </div>
+    <div class="supplier-layout">
+        <section class="supplier-list-panel">
+            <div class="supplier-list-heading">
+                <h3>All suppliers</h3>
+                <button class="button primary-button small-button" id="add-supplier-button" type="button">
+                    <i class="bi bi-plus-lg"></i> Add
+                </button>
+            </div>
+            <ul class="supplier-list" id="supplier-list"></ul>
+        </section>
+        <form id="supplier-form" class="supplier-form">
+            <input id="supplier-id" type="hidden">
+            <label>Supplier ID
+                <input id="supplier-id-display" name="supplierId" required>
+            </label>
+            <label>Name
+                <input id="supplier-name" name="name" required>
+            </label>
+            <label>Number
+                <input id="supplier-number" name="number" type="tel" required>
+            </label>
+            <label>Address
+                <textarea id="supplier-address" name="address" rows="3" required></textarea>
+            </label>
+            <div class="dialog-actions supplier-actions">
+                <button class="button danger-button" id="remove-supplier-button" type="button">Remove</button>
+                <button class="button secondary-button" id="edit-supplier-button" type="button">Edit details</button>
+                <button class="button primary-button" id="save-supplier-button" type="submit">Save</button>
+            </div>
+            <p class="supplier-hint" id="supplier-hint">Choose a supplier to see its details.</p>
+        </form>
+    </div>
+</dialog>
+</body>
+</html>

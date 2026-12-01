@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8" name="_csrf" th:content="${_csrf.token}">=
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLORA Admin_Dashboard</title>
+
+        <!--Bootstrap CDN version 4.1-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!--External CSS-->
+    <link rel="stylesheet" href="/css/admin_portal/Customers.css">
+    <link rel="stylesheet" href="/css/admin_portal/SidePanel.css">
+</head>
+<body>
+    <div class="container-fluid v">
+
+        <div class="row vh-100 side-panel-area" style="margin-left: 0%;">
+            <div class="col-md-3">
+                
+                <div class="side-panel">
+                    <div class="header">
+
+                        <h1 class="h2">Admin Portal</h1>
+                        <div class="admin-details">
+                            <span class="name" th:text="${username}">Yashen Kavishka</span>
+                            <span class="status-active" id="status-active"> Active</span>
+                            <span class="status-disabled" id="status-disabled"> Disabled</span>
+                        </div>
+                        <hr>
+                    </div>
+                    <div class="body">
+                        <div class="menu">
+                            <div class="items" onclick="window.location.href='AdminDashboard'">Dashboard</div> <hr class="items-line">
+                            <div class="items" onclick="window.location.href='#'" style="background: linear-gradient(180deg, #ffffff24 20%, #ebebeb 100%);">Customers</div> <hr class="items-line">
+                            <div class="items" onclick="window.location.href='Items'">Items</div> <hr class="items-line">
+                            <div class="items" onclick="window.location.href='Orders'">Orders</div> <hr class="items-line">
+                            <div class="items" onclick="window.location.href='CompanyDetails'">Company Details</div> <hr class="items-line">
+                            <div class="items" onclick="window.location.href='Admins'">Admins</div> <hr class="items-line">
+                        </div>
+                    </div>  
+                    <div class="footer">
+                        <div class="clora">
+                            CLORA
+                        </div>
+                    </div>                 
+                </div>
+
+            </div>
+
+            <div class="col-md-9" style="background-color: rgb(255, 255, 255);">
+
+                <h3>Clients Count : </h3>
+                
+                <div class="row accounts-count" style="margin-top: 20px; margin-bottom: 20px;">
+                    <div class="col-md-2 card-count">
+                        <i class="bi bi-person-fill"></i>Total 
+                        <div class="count">170</div> 
+                    </div>
+                    <div class="col-md-2 card-count">
+                        <i class="bi bi-person-check-fill"></i>Registered 
+                        <div class="count">100</div>
+                    </div>
+                    <div class="col-md-2 card-count">
+                        <i class="bi bi-person-dash-fill"></i>Non Registered
+                        <div class="count">70</div>
+                    </div>
+                    <div class="col-md-2 card-count">
+                        <i class="bi bi-person-fill-gear"></i>Active 
+                        <div class="count">40</div>
+                    </div>
+                    <div class="col-md-2 card-count">
+                        <i class="bi bi-person-x-fill"></i>Deactivated 
+                        <div class="count">30</div>
+                    </div>
+                </div>
+
+                <h2>Customer Details</h2>
+
+                <div class="row" style="margin-left: 10px; column-gap: 0;">
+                    <div class="col-md-2 button-active">Activated</div>
+                    <div class="col-md-2 button-deactive">Deactivated</div>
+                </div>
+
+                <div class="container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Username</th>
+                                <th>Gmail</th>
+                                <th>Tp</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-row">
+                                <td>Yashen</td>
+                                <td>Yash03</td>
+                                <td>yash@gmail.com</td>
+                                <td>775088957</td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>Kasun</td>
+                                <td>Kasun98</td>
+                                <td>kasun.p@gmail.com</td>
+                                <td>714829310</td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>Nethmi</td>
+                                <td>Nethmi_S</td>
+                                <td>nethmi.silva@gmail.com</td>
+                                <td>769104528</td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>Dilshan</td>
+                                <td>Dilshan01</td>
+                                <td>dilshan.k@gmail.com</td>
+                                <td>773948120</td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>Kavindi</td>
+                                <td>Kavi22</td>
+                                <td>kavindi.f@gmail.com</td>
+                                <td>702581943</td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>Tharindu</td>
+                                <td>Thari_M</td>
+                                <td>tharindu.m@gmail.com</td>
+                                <td>758392014</td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>Hiruni</td>
+                                <td>Hiruni99</td>
+                                <td>hiruni.j@gmail.com</td>
+                                <td>719283746</td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>Ravindu</td>
+                                <td>Ravi07</td>
+                                <td>ravindu.b@gmail.com</td>
+                                <td>764019283</td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>Sanduni</td>
+                                <td>Sandu_W</td>
+                                <td>sanduni.w@gmail.com</td>
+                                <td>778192034</td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>Chamika</td>
+                                <td>Chami11</td>
+                                <td>chamika.r@gmail.com</td>
+                                <td>723498127</td>
+                            </tr>
+                            <tr class="table-row">
+                                <td>Isuri</td>
+                                <td>Isuri_D</td>
+                                <td>isuri.d@gmail.com</td>
+                                <td>785612098</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+        </div>
+
+    </div>
+</body>
+</html>

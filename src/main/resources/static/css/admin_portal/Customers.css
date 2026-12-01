@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+.accounts-count {
+    font-family: "Nunito", sans-serif;
+    font-size: 15px;
+    column-gap: 10px;
+    padding-left: 3px;
+}
+
+.card-count {
+    background-color: aliceblue;
+    border-radius: 10px;
+    justify-content: center;
+}
+
+.card-count .count {
+    margin: 10px;
+    justify-self: center;
+}
+
+.accounts-count .bi {
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+.button-active, .button-deactive {
+    font-family: "Nunito", sans-serif;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    margin: 10px;
+    padding: 5px;
+    color: white;
+    font-weight: 800;
+    border-radius: 5px;
+}
+
+.button-active {
+    background-color: rgb(0, 214, 143);
+}
+
+.button-active .active {
+    background-color: rgb(3, 85, 58);
+}
+
+.button-deactive {
+    margin-left: 20px;
+    background-color: rgb(254, 7, 7);
+}
+
+.table {
+    font-family: "Nunito", sans-serif;
+}
+
+.table .table-row {
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.table .table-row:hover {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    scale: 1.05;
+}

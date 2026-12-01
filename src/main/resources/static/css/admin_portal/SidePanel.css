@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+
+.side-panel-area {
+    height: 100%;
+}
+
+.side-panel-column {
+}
+
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+    background-color: rgba(255, 255, 255, 0.265);
+    height: 100%;
+    padding-right: 20p;
+}
+
+.header {
+    display:inline;
+}
+
+.header .h2 {
+    align-self: center;
+    font-family: "Nunito", sans-serif;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.admin-details {
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    margin-left: 10px;
+}
+
+.header hr {
+    color: #cdcdcd;
+}
+
+.header .name {
+    font-family: "Nunito", sans-serif;
+    text-transform: capitalize;
+}
+
+.status-active, .status-disabled {
+    font-family: "Nunito", sans-serif;
+    font-size: 12px;
+    padding: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+}
+
+.status-disabled {
+    display: none;
+    color: white;
+    background-color: #f82d2da8;
+    border: 1px solid rgb(250, 3, 3);
+}
+
+.status-active {
+    background-color: rgba(140, 255, 57, 0.637);
+    border: 1px solid rgb(2, 251, 2);
+}
+
+.body{
+    margin-left: 10px;
+    border-right: 1px solid rgba(132, 229, 246, 0.829);
+}
+
+.body .menu {
+    margin-top: 20px;
+    margin-right: 20px;
+}
+
+.menu .items {
+    font-family: "Nunito", sans-serif;
+    cursor: pointer;
+    padding: 7px;
+    border-radius: 20px;
+    background: transparent;
+}
+
+.menu .items.active {
+    background: linear-gradient(180deg, #ffffff24 50%, #e6e6e6bd 100%);
+    transition: all 0.5s ease;
+    transform: translateX(20px) translateY(-5px);
+}
+
+
+.menu .items .bi {
+    font-size: 15px;
+    margin-right: 15px;
+    color: rgb(23, 201, 232);
+}
+
+.menu .items:hover {
+    text-underline-position: auto;
+    transition: all 0.5s ease;
+    animation: 0.5s item_hover forwards ;
+}
+
+.menu .items-line {
+    color: #8c8c8c;
+    margin-top: 4px;
+    margin-bottom: 20px;
+}
+
+.footer {
+    align-self: center;
+    justify-self: end;
+}
+
+.clora {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 60px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: rgb(146, 145, 145);
+    margin-left: 15px;
+    text-shadow: 2px 4px 0px rgb(3, 3, 3);
+    cursor: pointer;
+}
+
+
+@media screen and (max-width:740px) {
+    .side-panel-column {
+        display: none;
+    }
+}
+
+
+@keyframes item_hover {
+    from {
+        width: 50%;
+    }
+    to {
+        width: 100%;
+        background: linear-gradient(90deg, #ebeaea 0%, #e3c6ff 100%);
+    }
+}

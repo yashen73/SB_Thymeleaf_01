@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+.admin-dashboard {
+    margin-top: 20px;
+    row-gap: 20px;
+}
+
+.card {
+    color: black;
+    font-family: "Nunito", sans-serif;
+}
+
+.card:hover {
+    scale: 1.01;
+}
+
+.card-header {
+    margin-left: 0;
+    background: none;
+    margin-bottom: 0;
+    padding-bottom: 5px;
+}
+
+.card-body {
+    transform: translateX(-20px);
+    justify-self: flex-start;
+    margin: 0;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+.card .bi.bi-dot {
+    font-size: 17px;
+    margin-right: 4px;
+    color: rgb(203, 203, 203);
+}
+
+@keyframes color_change_1 {
+    from {
+        background:linear-gradient(135deg, #000328 0%, #00458e);
+    }
+    to {
+        background:linear-gradient(90deg, #00458e 0%, #000328);
+    }
+}

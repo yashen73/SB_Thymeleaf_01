@@ -733,6 +733,7 @@
 
     .block-1 .banner1-button {
         font-size: 12px !important;
+        letter-spacing: 1px;
         padding: 3px !important;
         z-index: 0;
     }

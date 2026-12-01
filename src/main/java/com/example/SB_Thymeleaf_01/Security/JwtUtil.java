@@ -44,7 +44,9 @@ public class JwtUtil {
                 .getSubject();
     }
 
-    private Claims extractAllClaims(String token) {
+    private Claims extractAllClaims(String authHeader) {
+        String token =  authHeader.substring(13);
+
         return Jwts.parserBuilder()
                 .setSigningKey(key)
                 .build()
@@ -52,17 +54,16 @@ public class JwtUtil {
                 .getBody();
     }
 
-    private boolean isTokenExpired(String token) {
+    private boolean tokeExpirationCheck(String token) {
         Date tokenExpirationDate = extractAllClaims(token).getExpiration();
 
         return tokenExpirationDate.before(new Date());
     }
 
-    public Boolean validateToken(String token, UserDetails userDetails) {
+    public boolean validateToken(String token, UserDetails userDetails) {
         try{
             String username = extractUsername(token);
-
-            return username.equals(userDetails.getUsername()) && !isTokenExpired(token);
+            return username.equals(userDetails.getUsername()) && !tokeExpirationCheck(token); //!isTokenExpired(token) &&
         } catch (JwtException | IllegalArgumentException e) {
             return false;
         }
