@@ -126,12 +126,12 @@ public class CustomerController {
 
     @GetMapping("/Branches")
     public String Branches(){
-        return "Branches";
+        return "LocationDetails";
     }
 
     @GetMapping("/Privacy_Policies")
     public String Privacy_Policies(){
-        return "PrivacyPolices";
+        return "LocationDetails";
     }
 
     @GetMapping("/PaymentSuccess")

@@ -44,31 +44,21 @@
 })(jQuery);
 
 function showSearchBox() {
-    event.stopPropagation();
     let searchbox = document.getElementById("search-box")
     if(searchbox.style.display === "none") {
         searchbox.style.display ="block";
-        searchbox.classList.toggle("active");
     } else {
         searchbox.style.display ="none";
-        searchbox.classList.toggle("active");
     }
 }
 
-document.addEventListener("click", function(event) {
-    const clickedInsideWindow = document.getElementById("search-box").contains(event.target);
-    let searchbox = document.getElementById("search-box")
-    if(searchbox.classList.contains("active") && !clickedInsideWindow) {
-        searchbox.classList.toggle("active");
-        searchbox.style.display = "none";
-    }
-
-});
 
 function Search(){
     const query = document.querySelector(".search-box input").value;
     alert("Searching for: "+query);
 }
+
+
 
 
 fetch("/item/showAllItems")
