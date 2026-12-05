@@ -27,7 +27,7 @@ public class ItemController {
         @PostMapping("/addProductOnTrendingItems")
         public ResponseEntity<String> addProductOnTrendingItems(@RequestPart("addingDTO") Availableitems availbleItems,
                                                                 @RequestParam ("fileForThumbnailImg") MultipartFile thumbnailImg,
-   github                                                             @RequestParam("fileForDetailImg1") MultipartFile detailimg1,
+                                                                @RequestParam("fileForDetailImg1") MultipartFile detailimg1,
                                                                 @RequestParam("fileForDetailImg2") MultipartFile detailimg2) {
             System.out.println("\n\n"+ "addProductOnTrendingItems in ItemController is called....\n" +availbleItems+"\n"+thumbnailImg + "\n" + detailimg1 + "\n"+detailimg2);//Show the item sends from JS
 

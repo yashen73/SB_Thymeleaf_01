@@ -29,10 +29,12 @@ public class StripeService {
             SessionCreateParams params = SessionCreateParams.builder()
                     .setMode(SessionCreateParams.Mode.PAYMENT)
                     .setSuccessUrl(
-                            "http://localhost:8080/PaymentSuccess?session_id={CHECKOUT_SESSION_ID}"
+                            //"http://localhost:8080/PaymentSuccess?session_id={CHECKOUT_SESSION_ID}"
+                            "https://sb-thymeleaf-01.onrender.com/PaymentSuccess?session_id={CHECKOUT_SESSION_ID}"
                     )
                     .setCancelUrl(
-                            "http://localhost:8080/PaymentUnsuccess"
+                            //"http://localhost:8080/PaymentUnsuccess"
+                            "https://sb-thymeleaf-01.onrender.com/PaymentUnsuccess"
                     )
                     .setClientReferenceId(request.getProductid().toString())
                     .addLineItem(
