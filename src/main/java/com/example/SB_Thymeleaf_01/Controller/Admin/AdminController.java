@@ -39,10 +39,10 @@ public class AdminController {
         System.out.println("\n<<<<  Admin Portal >>>> ADMIN DASHBOARD IS CALLING ..... ");
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !authentication.isAuthenticated()) {
+        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getName())) {
             return "redirect:/admin_portal/AdminLogin";
         }
-
+        System.out.println(authentication.getName());
         String username = authentication.getName();
         model.addAttribute("username", username);
         return "admin_portal/Dashboard";
@@ -54,7 +54,7 @@ public class AdminController {
         System.out.println("\n<<<<  Admin Portal >>>> ADMIN CUSTOMER PAGE IS CALLING ..... ");
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !authentication.isAuthenticated()) {
+        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getName())) {
             return "redirect:/admin_portal/AdminLogin";
         }
 
@@ -68,7 +68,7 @@ public class AdminController {
         System.out.println("\n<<<<  Admin Portal >>>> ADMIN ITEMS PAGE IS CALLING ..... ");
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !authentication.isAuthenticated()) {
+        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getName())) {
             return "redirect:/admin_portal/AdminLogin";
         }
 
@@ -82,7 +82,7 @@ public class AdminController {
         System.out.println("\n<<<<  Admin Portal >>>> ADMIN ORDERS PAGE IS CALLING ..... ");
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !authentication.isAuthenticated()) {
+        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getName())) {
             return "redirect:/admin_portal/AdminLogin";
         }
 
@@ -96,7 +96,7 @@ public class AdminController {
         System.out.println("\n<<<<  Admin Portal >>>> ADMIN COMPANY DETAILS PAGE IS CALLING ..... ");
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !authentication.isAuthenticated()) {
+        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getName())) {
             return "redirect:/admin_portal/AdminLogin";
         }
 
@@ -110,7 +110,7 @@ public class AdminController {
         System.out.println("\n<<<<  Admin Portal >>>> ADMIN ADMINS PAGE IS CALLING ..... ");
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !authentication.isAuthenticated()) {
+        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getName())) {
             return "redirect:/admin_portal/AdminLogin";
         }
 

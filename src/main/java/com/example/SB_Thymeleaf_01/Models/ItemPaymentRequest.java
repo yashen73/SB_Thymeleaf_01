@@ -26,7 +26,7 @@ public class ItemPaymentRequest {
             this.quantity = quantity;
         }
 
-        public Long getAmount() {
+        public float getAmount() {
             return amount;
         }
 

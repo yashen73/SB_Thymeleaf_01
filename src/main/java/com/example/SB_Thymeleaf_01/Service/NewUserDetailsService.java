@@ -46,7 +46,7 @@ public class NewUserDetailsService implements UserDetailsService {
             Optional<Customer> customer = customerRepo.findByUsername(username);
             System.out.println("LoadUserByusername is called...");
             if (customer.isPresent()) {
-                System.out.println("User Found and returning user.builder...");
+                System.out.println("User Found and returning user builder...");
                 return User.builder()
                         .username(customer.get().getUsername())
                         .password(customer.get().getPassword())
@@ -54,7 +54,7 @@ public class NewUserDetailsService implements UserDetailsService {
                         .build();
             }else {
                 System.out.println("user Not Found...");
-                throw new UsernameNotFoundException("User not Found" + username);
+                throw new UsernameNotFoundException("User not Found " + username);
             }
         }
     }

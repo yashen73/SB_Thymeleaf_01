@@ -39,35 +39,54 @@
 
 const loginerrormessagePurchse =  document.getElementById("loginerrormessagePurchse");
 
-async function pay(){
-    const productid =document.getElementById("ProductId").textContent;
-    const amount = document.getElementById("insert-price").textContent;
-    const quantity = document.getElementById("quantity-no").value;
+//Just to delay process...
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function lkrToUSD(amountInLKR, targetCurrency) {
+    const usdRates =  await fetch("https://open.er-api.com/v6/latest/USD");
+
+    if(!usdRates.ok) {
+        console.log("Error in usdrates.")
+        console.error("Http Error! Status: ${usdRates.status} ${usdRates.statusText}");
+    }
+
+    const data = await usdRates.json();
+    const rate = data?.rates?.[targetCurrency];
+    const amountInUSD = amountInLKR/rate;
+    console.log("Amount in USD is : ", amountInUSD);
+    return amountInUSD;
+}
+
+async function pay(productid, amount, quantity){
+
     console.log(productid, amount, quantity, " order is heading to the payment.")
+    const csrfToken = document.querySelector(
+            'meta[name="_csrf"]'
+        ).content;
+    await sleep(3000);
+
     const res = await fetch("/api/payment/checkout", {
         method : "POST",
         credentials: 'include',
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "X-CSRF-TOKEN" : csrfToken
         },
         body: JSON.stringify({
                productid: productid,
                quantity:quantity,
                amount : amount
         })
-    })
-    .then(res => res.text())
-    .then( url => {
-        window.location.href = url;
-    })
-    .catch(error=> console.error(error));
+    });
+
+    if(!res.ok) {
+        throw new Error('Http Error! Status : ${res.status} (${res.statusText})');
+    }
+    const url  = await res.text();
+    window.location.href = url;
 }
 
-async function addtocart(){
-
-    let itemIdforAddtoCart = document.getElementById("ProductId").textContent;
-    const tokenforAddtoCart = localStorage.getItem("jwt");
-    let itemQuantityforAddtoCart = document.getElementById("quantity-no").value;
+async function addtocart(itemIdforAddtoCart, itemQuantityforAddtoCart){
 
     console.log(itemIdforAddtoCart);
     console.log(tokenforAddtoCart);
@@ -150,6 +169,9 @@ document.getElementById("addtocart-btn").addEventListener("click", async functio
         if(!localStorage.getItem("jwt")){
             loginerrormessagePurchse.style.display = "block";
         }else{
+
+            let itemIdforAddtoCart = document.getElementById("ProductId").textContent;
+            let itemQuantityforAddtoCart = document.getElementById("quantity-no").value;
             await addtocart();
         }
     }catch (err){
@@ -163,24 +185,37 @@ document.getElementById("purchaseButton").addEventListener("click", async functi
 
     let btn = this;
     btn.innerText = "Processing...";
+    btn.disable = true;
     btn.style.pointerEvents = "none";
 
     try {
-        if(!localStorage.getItem("jwt")){
-            loginerrormessagePurchse.style.display = "block";
+    let token = localStorage.getItem("jwt");
+        if(token === null){
+            document.getElementById("loginerrormessageAddToCart").style.display = "block";
             btn.style.pointerEvents =" auto";
-            throw error;
+            console.log("No Jwt is present.");
+            btn.disable = false;gb
+            btn.innerText ="Purchase";
+            document.getElementById("loginerrormessageAddToCart").style.display = "block";
         }else{
-            console.log("JWT exists and forwading to the payment")
-            await pay();
+            console.log("JWT exists and forwading to the payment");
+
+            const productid =document.getElementById("ProductId").textContent;
+            const amount = document.getElementById("insert-price").textContent;
+            const quantity = document.getElementById("quantity-no").value;
+
+            //getting USD dollar price
+            const newAmountInUSD = await lkrToUSD(amount, "LKR");
+
+            await pay(productid, newAmountInUSD, quantity);
         }
 
     }catch (err) {
-    console.error(err);
-    btn.innerText ="Purchase";
-    loginerrormessage.style.display = "block";
-    btn.style.pointerEvents =" auto";
-
+        console.error(err);
+        btn.innerText ="Purchase";
+        btn.style.pointerEvents =" auto";
     }
+    btn.innerText ="Purchase";
+    document.getElementById("loginerrormessageAddToCart").style.display = "block";
 })
 

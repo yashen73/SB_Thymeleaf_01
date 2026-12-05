@@ -1,5 +1,6 @@
 package com.example.SB_Thymeleaf_01.Service;
 
+import com.example.SB_Thymeleaf_01.DTO.CustomerLoginRequest;
 import com.example.SB_Thymeleaf_01.Models.Customer;
 import com.example.SB_Thymeleaf_01.Repositories.CustomerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +30,16 @@ public class LoginService {
         }else{
             return "Invalid login";
         }
-
     }
+
+        public CustomerLoginRequest findandSetUsername(CustomerLoginRequest loginRequest) {
+            Optional<Customer> loginCustomer = repoForLogin.findByMail(loginRequest.getMail());
+            System.out.println(loginCustomer);
+
+            if(!loginCustomer.isEmpty()){
+                loginRequest.setUsername(loginCustomer.get().getUsername());
+                return loginRequest;
+            }
+            return null;
+        }
 }

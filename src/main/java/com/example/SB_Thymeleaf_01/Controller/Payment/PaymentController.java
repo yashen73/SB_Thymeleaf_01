@@ -24,14 +24,20 @@ public class PaymentController {
 
     @PostMapping("/checkout")
     public ResponseEntity<?> checkout(@RequestBody ItemPaymentRequest request) throws StripeException {
-        System.out.println(request+" is taken ::::: Payment Controller");
+        System.out.println("\n\n<<<<PAYMENT CONTROLLER >>>> Checkout Controller is called....");
 
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getName())) {
 
-        if(auth == null || !auth.isAuthenticated()) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No User Found");
         }
 
+        String userName = authentication.getName();
+        if(userName.contains("admin")){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Admins can not purchase");
+        }
+
+        System.out.println(request);
         String url = stripeService.createCheckoutSession(request);
         return ResponseEntity.ok(url);
     }

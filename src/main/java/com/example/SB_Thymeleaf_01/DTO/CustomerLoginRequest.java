@@ -7,6 +7,7 @@ import lombok.Data;
 public class CustomerLoginRequest {
     private  String mail;
     private  String password;
+    private String username;
 
     public String getMail() {
         return mail;
@@ -24,11 +25,20 @@ public class CustomerLoginRequest {
         this.password = password;
     }
 
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
     @Override
     public String toString() {
-        return "loginRequestDTO{" +
+        return "CustomerLoginRequest{" +
                 "mail='" + mail + '\'' +
                 ", password='" + password + '\'' +
+                ", username='" + username + '\'' +
                 '}';
     }
 }

@@ -23,13 +23,17 @@ public class StripeService {
             Optional<Availableitems> item = itemrepo.findById(request.getProductid());
             Availableitems item1 =  item.get();
             //calculating total amount according to the quantity sends from front
-            Long amountcalculation = item1.getItem_price() * (long) request.getQuantity();
+            float amountcalculation = request.getAmount() * (long) request.getQuantity() * 100;
             System.out.println("ID: "+item1.getItem_id());
             System.out.println("Total Amount: "+amountcalculation);
             SessionCreateParams params = SessionCreateParams.builder()
                     .setMode(SessionCreateParams.Mode.PAYMENT)
-                    .setSuccessUrl("/PaymentSuccess")
-                    .setCancelUrl("/PaymentUnsuccess")
+                    .setSuccessUrl(
+                            "http://localhost:8080/PaymentSuccess?session_id={CHECKOUT_SESSION_ID}"
+                    )
+                    .setCancelUrl(
+                            "http://localhost:8080/PaymentUnsuccess"
+                    )
                     .setClientReferenceId(request.getProductid().toString())
                     .addLineItem(
                             SessionCreateParams.LineItem.builder()
@@ -37,7 +41,7 @@ public class StripeService {
                                     .setPriceData(
                                         SessionCreateParams.LineItem.PriceData.builder()
                                                 .setCurrency("usd")
-                                                .setUnitAmount(amountcalculation)
+                                                .setUnitAmount((long) amountcalculation)
                                                 .setProductData(SessionCreateParams.LineItem.PriceData.ProductData.builder()
                                                         .setName(item1.getItem_name())
                                                         .build()
