@@ -33,7 +33,7 @@ async function showItems(){
 
             finalResponseForShowAllItems.forEach(item => {
                 tableRowsForShowingAvailbaleItems +=  `<tr>
-                                                    <td>${item.item_id}</td>
+                                                    <td><a href="#" onclick="openItemEditForm('${item.item_id}')"><b>${item.item_id}</b></a></td>
                                                         <td>${item.item_name}</td>
                                                         <td>${item.item_quantity}</td>
                                                         <td>${item.item_price}</td>
@@ -119,4 +119,28 @@ document.getElementById("item-insert-form").addEventListener("submit", function(
     }
 
     insertItemData();
+});
+
+document.querySelectorAll('.item-insert-form input[type="file"]').forEach((input) => {
+    input.addEventListener('change', function () {
+        const preview = this.closest('.position-relative').querySelector('.image-preview');
+        const file = this.files[0];
+        const previousUrl = preview.dataset.objectUrl;
+
+        if (previousUrl) {
+            URL.revokeObjectURL(previousUrl);
+            delete preview.dataset.objectUrl;
+        }
+
+        if (!file || !file.type.startsWith('image/')) {
+            preview.removeAttribute('src');
+            preview.classList.remove('is-visible');
+            return;
+        }
+
+        const imageUrl = URL.createObjectURL(file);
+        preview.src = imageUrl;
+        preview.dataset.objectUrl = imageUrl;
+        preview.classList.add('is-visible');
+    });
 });

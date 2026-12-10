@@ -93,10 +93,16 @@ fetch("/item/showAllItems")
                             </a>
                         </figure>
                         <div class="item-content-part">
-                            <span id="itemID" class="itemID">${item.item_id}</span>
-                            <h3>${item.item_name}</h3>
-                            <span class="qty">${item.item_quantity}pcs</span>
-                            <span class="price">${item.item_price}/=</span>
+                            <span class="sku">${item.item_id}</span>
+                            <div class="desc-box description">${item.item_name}</div>
+                            <span class="discount" id="discount">10% off</span>
+                            <span class="price">Rs.<span>${item.item_price}</span>.00</span>
+                            <br>
+                            <span>
+                              <span><i class="bi bi-star-fill partial-star" style="--fill: 40%;">4.3</i></span> |
+                              <span>100+ Sold |</span>
+                              <span class="qty">${item.item_quantity}pcs</span>
+                            </span>
                             <div class="view-item-area">
                               <div class="p-2">View Item.</div>
                             </div>

@@ -37,7 +37,26 @@
     initSwiper();
 })(jQuery);
 
+
 const loginerrormessagePurchse =  document.getElementById("loginerrormessagePurchse");
+
+//Increasing Quantity of Product
+function increaseAmount(){
+    let quantityNow = Number(document.getElementById("quantity-no").value);
+    quantityNow += 1;
+    document.getElementById("quantity-no").value = quantityNow;
+}
+
+//Decrease Quantity of product
+function decreaseAmount(){
+    let quantityNow =Number(document.getElementById("quantity-no").value);
+    quantityNow -= 1;
+    if (quantityNow === 0) {
+        document.getElementById("quantity-no").value = 1;
+    }else {
+        document.getElementById("quantity-no").value = quantityNow;
+    }
+}
 
 //Just to delay process...
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -57,9 +76,9 @@ async function lkrToUSD(amountInLKR, targetCurrency) {
     return amountInUSD;
 }
 
-async function pay(productid, amount, quantity){
+async function pay(productid, amount, quantity, selectedsize){
 
-    console.log(productid, amount, quantity, " order is heading to the payment.")
+    console.log(productid, amount, quantity, selectedsize, " order is heading to the payment.")
     const csrfToken = document.querySelector(
             'meta[name="_csrf"]'
         ).content;
@@ -75,7 +94,8 @@ async function pay(productid, amount, quantity){
         body: JSON.stringify({
                productid: productid,
                quantity:quantity,
-               amount : amount
+               amount : amount,
+               size : selectedsize
         })
     });
 
@@ -92,21 +112,26 @@ async function addtocart(itemIdforAddtoCart, itemQuantityforAddtoCart){
     console.log(tokenforAddtoCart);
     console.log(itemQuantityforAddtoCart);
 
+    const csrfToken = document.querySelector(
+                'meta[name="_csrf"]'
+            ).content;
+        await sleep(2000);
+
+    });
+    const result  = await repondforAddtoCart.text();
+    console.log(result);
     const repondforAddtoCart =await fetch("/cart/AddtoCart",
     {
         method: "POST",
         credentials: 'include',
         headers: {
             "Content-Type" : "application/json",
-            "Authorization" : tokenforAddtoCart
+            "X-CSRF-TOKEN" : csrfToken
         },
         body: JSON.stringify({
             product_id : itemIdforAddtoCart,
             quantity : itemQuantityforAddtoCart
         })
-    });
-    const result  = await repondforAddtoCart.text();
-    console.log(result);
 }
 
 
@@ -139,17 +164,29 @@ fetch("/item/showAllItems")
     data.forEach(item =>{
 
         html += `
-                <div class="col">
+                <div class="col product-item-column" id="product-item-column">
                     <div class="product-item" onclick="viewItem(${item.item_id})">
                         <figure>
                             <a href="#">
-                                <img src="/images/product_thumbnail_images/${item.item_thumbnailimg_name}.png" class="tab-image">
+                                <span class="add-to-cart-button"><i class="bi bi-cart"></i></span>
+                                <img src="images/product_thumbnail_images/${item.item_thumbnailimg_name}.png" class="tab-image">
                             </a>
                         </figure>
-                        <span id="itemID" class="itemID">${item.item_id}</span>
-                        <h3>${item.item_name}</h3>
-                        <span class="qty">${item.item_quantity}pcs</span>
-                        <span class="price">${item.item_price}/=</span>
+                        <div class="item-content-part">
+                            <span class="sku">${item.item_id}</span>
+                            <div class="desc-box description">${item.item_name}</div>
+                            <span class="discount" id="discount">10% off</span>
+                            <span class="price">Rs.<span>${item.item_price}</span>.00</span>
+                            <br>
+                            <span>
+                              <span><i class="bi bi-star-fill partial-star" style="--fill: 40%;">4.3</i></span> |
+                              <span>100+ Sold |</span>
+                              <span class="qty">${item.item_quantity}pcs</span>
+                            </span>
+                            <div class="view-item-area">
+                              <div class="p-2">View Item.</div>
+                            </div>
+                        </div>
 
 
                     </div>
@@ -162,26 +199,38 @@ fetch("/item/showAllItems")
 document.getElementById("addtocart-btn").addEventListener("click", async function(e) {
     e.preventDefault();
     let btn = this;
-    btn.innerText = "Processing...";
+    btn.innerText = "Adding to cart...";
     btn.style.pointerEvents = "none";
+    btn.disable = true;
 
     try {
         if(!localStorage.getItem("jwt")){
             loginerrormessagePurchse.style.display = "block";
+            btn.innerText = "Add To Cart"
+            btn.disable = false;
+            document.getElementById("loginerrormessageAddToCart").style.display = "display";
         }else{
+            document.getElementById("loginerrormessageAddToCart").style.display = "none";
 
-            let itemIdforAddtoCart = document.getElementById("ProductId").textContent;
-            let itemQuantityforAddtoCart = document.getElementById("quantity-no").value;
+            const itemIdforAddtoCart = document.getElementById("ProductId").textContent;
+            const itemQuantityforAddtoCart = document.getElementById("quantity-no").value;
             await addtocart();
+            btn.innerHTML = "Added...☑️"
         }
     }catch (err){
-        console.error(err);
+        document.getElementById("loginerrormessageAddToCart").style.display = "block";
+        console.error(`Http Error : `, err);
     }
 
+    btn.innerText = "Add To Cart"
+    btn.disable = false;
 })
 
 document.getElementById("purchaseButton").addEventListener("click", async function(e) {
     e.preventDefault();
+
+    let selectedSize = document.querySelector('input[name="btnradio"]:checked');
+
 
     let btn = this;
     btn.innerText = "Processing...";
@@ -194,20 +243,25 @@ document.getElementById("purchaseButton").addEventListener("click", async functi
             document.getElementById("loginerrormessageAddToCart").style.display = "block";
             btn.style.pointerEvents =" auto";
             console.log("No Jwt is present.");
-            btn.disable = false;gb
+            btn.disable = false;
             btn.innerText ="Purchase";
             document.getElementById("loginerrormessageAddToCart").style.display = "block";
+        }else if(selectedSize === null) {
+            document.querySelector(".btn-outline-primary").classList.add("attention");
+            document.getElementById("question-at-size").style.display="block";
+            btn.disable = false;
         }else{
             console.log("JWT exists and forwading to the payment");
 
             const productid =document.getElementById("ProductId").textContent;
             const amount = document.getElementById("insert-price").textContent;
             const quantity = document.getElementById("quantity-no").value;
+            const size = document.querySelector(`label[for="${selectedSize.id}"]`).textContent;
 
             //getting USD dollar price
             const newAmountInUSD = await lkrToUSD(amount, "LKR");
 
-            await pay(productid, newAmountInUSD, quantity);
+            await pay(productid, newAmountInUSD, quantity, size);
         }
 
     }catch (err) {
@@ -216,6 +270,6 @@ document.getElementById("purchaseButton").addEventListener("click", async functi
         btn.style.pointerEvents =" auto";
     }
     btn.innerText ="Purchase";
-    document.getElementById("loginerrormessageAddToCart").style.display = "block";
+    document.getElementById("loginerrormessageAddToCart").style.display = "none";
 })
 

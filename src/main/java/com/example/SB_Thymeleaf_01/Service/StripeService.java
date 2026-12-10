@@ -3,6 +3,7 @@ package com.example.SB_Thymeleaf_01.Service;
 
 import com.example.SB_Thymeleaf_01.Models.Availableitems;
 import com.example.SB_Thymeleaf_01.Models.ItemPaymentRequest;
+import com.example.SB_Thymeleaf_01.Models.Orders;
 import com.example.SB_Thymeleaf_01.Repositories.ItemsRepository;
 import com.stripe.param.checkout.SessionCreateParams;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +18,7 @@ public class StripeService {
 
 
 
-    public String createCheckoutSession(ItemPaymentRequest request){
+    public String createCheckoutSession(ItemPaymentRequest request, Orders order){
         try {
             System.out.println(request);
             Optional<Availableitems> item = itemrepo.findById(request.getProductid());
@@ -29,12 +30,12 @@ public class StripeService {
             SessionCreateParams params = SessionCreateParams.builder()
                     .setMode(SessionCreateParams.Mode.PAYMENT)
                     .setSuccessUrl(
-                            //"http://localhost:8080/PaymentSuccess?session_id={CHECKOUT_SESSION_ID}"
-                            "https://sb-thymeleaf-01.onrender.com/PaymentSuccess?session_id={CHECKOUT_SESSION_ID}"
+                            "http://localhost:8080/PaymentSuccess?session_id={CHECKOUT_SESSION_ID}/&orderReference=" + order.getReference()
+                            //"https://sb-thymeleaf-01.onrender.com/PaymentSuccess?session_id={CHECKOUT_SESSION_ID}"
                     )
                     .setCancelUrl(
-                            //"http://localhost:8080/PaymentUnsuccess"
-                            "https://sb-thymeleaf-01.onrender.com/PaymentUnsuccess"
+                            "http://localhost:8080/PaymentUnsuccess"
+                            //"https://sb-thymeleaf-01.onrender.com/PaymentUnsuccess"
                     )
                     .setClientReferenceId(request.getProductid().toString())
                     .addLineItem(

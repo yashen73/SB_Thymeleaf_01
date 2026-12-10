@@ -8,7 +8,7 @@ public class ItemPaymentRequest {
         private Long productid;
         private int quantity;
         private Long amount;
-
+        private String size;
 
         public Long getProductid() {
             return productid;
@@ -34,14 +34,22 @@ public class ItemPaymentRequest {
             this.amount = amount;
         }
 
-        @Override
-        public String toString() {
-            return "buyingitem{" +
-                    "productid=" + productid +
-                    ", quantity=" + quantity +
-                    ", amount=" + amount +
-                    '}';
+        public String getSize() {
+           return size;
+        }
 
+        public void setSize(String size) {
+            this.size = size;
+        }
+
+    @Override
+    public String toString() {
+        return "ItemPaymentRequest{" +
+                "productid=" + productid +
+                ", quantity=" + quantity +
+                ", amount=" + amount +
+                ", size='" + size + '\'' +
+                '}';
     }
 
 }

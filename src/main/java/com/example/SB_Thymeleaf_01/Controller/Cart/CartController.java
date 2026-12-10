@@ -6,7 +6,10 @@ import com.example.SB_Thymeleaf_01.Models.CartItem;
 import com.example.SB_Thymeleaf_01.Security.JwtUtil;
 import com.example.SB_Thymeleaf_01.Service.CartService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,13 +26,17 @@ public class CartController {
 
 
     @PostMapping("/Add_to_Cart")
-    public ResponseEntity<String> AddtoCart(@RequestHeader("Authorization") String token, @RequestBody CartItem item){
-        System.out.println("AddtoCart in Cart controller is called.");
+    public ResponseEntity<?> AddtoCart( @RequestBody CartItem item){
+        System.out.println("\n\n<<<<ADD TO CART>>>> in AddToCart is called....");
 
-        String customermail = jwtUtil.extractUsername(token);
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getName())) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Can not catch user");
+            }
+        String username = authentication.getName();
 
         try {
-            cartService.addItemToCart(item, customermail);
+            cartService.addItemToCart(item, username);
             return ResponseEntity.ok("Success");
         }catch(Exception e) {
             throw new RuntimeException(e);
